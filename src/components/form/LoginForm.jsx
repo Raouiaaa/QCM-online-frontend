@@ -17,8 +17,8 @@ function LoginForm() {
       const response = await loginUser(userInfo);
 
       if (response.data?.success) {
-        const user = response.data.data.user; // { id, username, score }
-        login(user);
+        const {user, token} = response.data.data; // { id, username, score }
+        login(user, token);
         navigate("/test/intro");
       } else {
         setErrorMessage(response.data?.message || "Login failed. Please try again.");
@@ -49,6 +49,7 @@ function LoginForm() {
           className="form-control-lg"
           value={userInfo.username}
           onChange={(e) => setUserInfo({ ...userInfo, username: e.target.value })}
+          autoComplete="username"
         />
       </Form.Group>
 
@@ -59,6 +60,7 @@ function LoginForm() {
           className="form-control-lg"
           value={userInfo.password}
           onChange={(e) => setUserInfo({ ...userInfo, password: e.target.value })}
+          autoComplete="current-password"
         />
       </Form.Group>
 
