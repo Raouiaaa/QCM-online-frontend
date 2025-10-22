@@ -8,6 +8,15 @@ const apiClient = axios.create({
     timeout: 50000,
 });
 
+// request interceptor to send Bearer token
+apiClient.interceptors.request.use((config) => {
+  const token = localStorage.getItem("userToken");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token.replace(/"/g, "")}`;
+  }
+  return config;
+});
+
 apiClient.interceptors.response.use(
     (response) => response,
     (error) => {
