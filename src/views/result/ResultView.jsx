@@ -42,7 +42,7 @@ function ResultView() {
             You scored <strong>{score}</strong> out of {total} questions.
           </p>
 
-          <button className="btn btn-dark" onClick={() => navigate("/test/intro")}>
+          <button className="btn btn-dark" onClick={() => navigate("/quizzes")}>
             Try Again
           </button>
         </Card>
