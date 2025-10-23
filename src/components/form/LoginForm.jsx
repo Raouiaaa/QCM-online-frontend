@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Form, Button } from "react-bootstrap";
 import { loginUser } from "../../api/userApi";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext"; 
 import { useToast } from "../toast/ToastProvider";
 
@@ -19,7 +19,7 @@ function LoginForm() {
       if (response.data?.success) {
         const {user, token} = response.data.data; // { id, username, score }
         login(user, token);
-        navigate("/test/intro");
+        navigate("/quizzes");
       } else {
         setErrorMessage(response.data?.message || "Login failed. Please try again.");
       }
@@ -68,6 +68,12 @@ function LoginForm() {
         <Button variant="dark" size="lg" className="btn-block" type="button" onClick={handleLogin}>
           Login
         </Button>
+        <div className=" mt-3">
+        <p className="mt-3">
+          Don’t have an account?{" "}
+          <Link to="/register">Create one</Link>
+        </p>
+        </div>
       </div>
 
     </Form>
