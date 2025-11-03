@@ -4,6 +4,7 @@ import App from "./App.jsx";
 import { AuthProvider } from "./context/AuthContext";
 import ToastProvider from './components/toast/ToastProvider.jsx';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import "bootstrap-icons/font/bootstrap-icons.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

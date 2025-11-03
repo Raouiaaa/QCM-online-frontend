@@ -1,6 +1,15 @@
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Container, Card, Button, Spinner, Alert } from "react-bootstrap";
+import {
+  Container,
+  Card,
+  Button,
+  Spinner,
+  Alert,
+  Row,
+  Col,
+  Badge,
+} from "react-bootstrap";
 import { fetchQuizById } from "../../api/quizApi";
 import { useToast } from "../../components/toast/ToastProvider";
 
@@ -27,16 +36,18 @@ export default function QuizIntro() {
   const stats = useMemo(() => {
     if (!quiz?.questions?.length) return { total: 0, easy: 0, medium: 0, hard: 0 };
     const total = quiz.questions.length;
-    const easy = quiz.questions.filter(q => q.difficulty === "easy").length;
-    const medium = quiz.questions.filter(q => q.difficulty === "medium").length;
-    const hard = quiz.questions.filter(q => q.difficulty === "hard").length;
+    const easy = quiz.questions.filter((q) => q.difficulty === "easy").length;
+    const medium = quiz.questions.filter((q) => q.difficulty === "medium").length;
+    const hard = quiz.questions.filter((q) => q.difficulty === "hard").length;
     return { total, easy, medium, hard };
   }, [quiz]);
 
   if (loading) {
     return (
       <section className="min-vh-100 d-flex align-items-center">
-        <Container className="text-center"><Spinner animation="border" /></Container>
+        <Container className="text-center">
+          <Spinner animation="border" />
+        </Container>
       </section>
     );
   }
@@ -44,34 +55,80 @@ export default function QuizIntro() {
   if (!quiz) {
     return (
       <section className="min-vh-100 d-flex align-items-center">
-        <Container><Alert variant="danger">Quiz not found.</Alert></Container>
+        <Container>
+          <Alert variant="danger">Quiz not found.</Alert>
+        </Container>
       </section>
     );
   }
 
   return (
-    <section className="min-vh-100 d-flex align-items-center" style={{ backgroundColor: "#f5f9fc" }}>
-      <Container className="d-flex justify-content-center">
-        <Card className="shadow-sm p-4" style={{ maxWidth: 720, borderRadius: "1rem" }}>
-          <h3 className="mb-1">{quiz.title}</h3>
-          <p className="text-muted mb-3">{quiz.category}</p>
+    <section
+      className="min-vh-100 d-flex align-items-center"
+      style={{ backgroundColor: "#f5f9fc" }}
+    >
+      <Container>
+        <Row className="justify-content-center">
+          <Col md={10} lg={9} xl={8}>
+            <Card className="border-0 shadow-sm rounded-4">
+              <Card.Body className="p-4 p-md-5">
+                <div
+                    // className="p-4 rounded-4 mb-4 text-white"
+                    className="rounded-top-4 mb-4"
+                    style={{
+                      background: "linear-gradient(135deg, #0d6efd 0%, #6610f2 100%)",
+                    }}
+                  >
+                </div>
+                <h1 className="display-6 fw-semibold mb-2">{quiz.title}</h1>
+                <p className="lead text-muted mb-4">
+                  This short test evaluates your <strong>{quiz.category}</strong> fundamentals.
+                  Exactly <em>one option is correct</em> per question. Choose carefully — your
+                  final score will be shown when you submit.
+                </p> 
 
-          <p className="mb-3">
-            This test evaluates your full-stack knowledge. Only one option per question is correct.
-            Make sure to review carefully before submitting.
-          </p>
+                {/* Stat badges (like screenshot) */}
+                <div className="d-flex flex-wrap gap-2 mb-4">
+                  <Badge bg="primary" className="rounded-pill">
+                    Total: {stats.total} questions
+                  </Badge>
+                  <Badge bg="success" className="rounded-pill">
+                    Easy: {stats.easy}
+                  </Badge>
+                  <Badge bg="warning" text="dark" className="rounded-pill">
+                    Medium: {stats.medium}
+                  </Badge>
+                  <Badge bg="danger" className="rounded-pill">
+                    Hard: {stats.hard}
+                  </Badge>
+                </div>
 
-          <ul className="mb-3">
-            <li>Total questions: <strong>{stats.total}</strong></li>
-            <li>Difficulty mix: easy <strong>{stats.easy}</strong> · medium <strong>{stats.medium}</strong> · hard <strong>{stats.hard}</strong></li>
-            <li>Your score will be displayed at the end and saved to your account.</li>
-          </ul>
+                {/* Rules / bullets */}
+                <ul className="mb-4">
+                  <li>
+                    Each question has <strong>one</strong> correct answer.
+                  </li>
+                  <li>You can navigate between questions before submitting.</li>
+                  <li>
+                    Your <strong>score</strong> will show on the results page.
+                  </li>
+                </ul>
 
-          <div className="d-flex gap-2">
-            <Button variant="secondary" onClick={() => navigate("/quizzes")}>Back</Button>
-            <Button variant="dark" onClick={() => navigate(`/quiz/${id}`)}>Start the quiz</Button>
-          </div>
-        </Card>
+                {/* CTA aligned to the right */}
+                <div className="d-flex justify-content-end">
+                  <Button
+                    size="lg"
+                    variant="dark"
+                    className="px-4"
+                    onClick={() => navigate(`/quiz/${id}`)}
+                  >
+                    Start the test →
+                  </Button>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
       </Container>
     </section>
   );

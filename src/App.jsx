@@ -5,6 +5,7 @@ import QuizView from "./views/quizView/QuizView";
 import QuizIntro from "./views/quizView/QuizIntro";
 import ResultView from "./views/result/ResultView";
 import Register from "./views/auth/Register";
+import LandingHero from "./views/landing/Landing";
 import ProtectedRoute from "./routes/ProtectedRoutes";
 import "./App.css";
 
@@ -15,7 +16,13 @@ function App() {
         <Routes>
           {/* Redirect root to login */}
           <Route path="/" element={<Navigate to="/login" replace />} />
-          <Route path="/login" element={<Login />} />
+          <Route path= "login" element= {<LandingHero
+            text="Challenge Your Coding Skills."
+            particleCount={80}
+            typeSpeed={120}
+            loopDelay={2000}
+          /> } />
+          {/* <Route path="/login" element={<Login />} /> */}
           <Route path="/register" element={<Register />} />
           {/* Public catalogue */}
           <Route path="/quizzes" element={<QuizList />} />
